@@ -11,7 +11,8 @@ function insertLipsumText(menuId) {
   const typeMap = {
     'words': 'word',
     'sentences': 'sentence',
-    'paragraphs': 'paragraph'
+    'paragraphs': 'paragraph',
+    'characters': 'character'
   };
 
   const text = window.Lipsum.get({

@@ -1,9 +1,11 @@
 import { createWriteStream } from 'fs';
 import { readdir, mkdir, rm, stat, copyFile } from 'fs/promises';
 import { resolve, join, dirname } from 'path';
+import { readFileSync } from 'fs';
 import archiver from 'archiver';
 
-const version = '4.0.0';
+// one version for everything: manifest.json is what Chrome reads
+const { version } = JSON.parse(readFileSync(resolve(process.cwd(), 'manifest.json'), 'utf8'));
 const files = [
   'assets',
   'index.html',

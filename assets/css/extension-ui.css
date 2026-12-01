@@ -101,9 +101,10 @@ a:hover, a:focus {color:var(--color-on-primary);}
     background:var(--color-secondary);
     padding:5px; border-radius:4px;
 }
-.btn-group.is-indicator .btn-group-item:not(:last-child) {margin-right:10px;}
+.btn-group.is-indicator .btn-group-item {flex:1 1 auto;}
+.btn-group.is-indicator .btn-group-item:not(:last-child) {margin-right:4px;}
 .btn-group.is-indicator .btn-group-item button {
-    width:100%; box-shadow:none;
+    width:100%; box-shadow:none; padding-left:6px; padding-right:6px; white-space:nowrap;
     background:transparent; color:var(--color-on-secondary);
 }
 .btn-group.is-indicator .btn-group-item button.active,
@@ -167,6 +168,16 @@ a:hover, a:focus {color:var(--color-on-primary);}
 .range-slider-label.min {left:0;}
 .range-slider-label.max {right:0;}
 .range-slider-label.val {transform:translateX(-50%); min-width:20px; padding:0 2px; text-align:center; z-index:2;}
+
+/* exact number */
+.range-slider-number {
+    flex:0 0 auto; width:64px; height:30px; margin:12px 0 0 6px; padding:0 6px;
+    background:var(--color-secondary); color:#fff; border-radius:4px;
+    font-size:var(--app-font-size-small); text-align:center;
+    transition:var(--transition);
+}
+.range-slider-number:hover, .range-slider-number:focus {background:var(--color-secondary-hightlight);}
+.range-slider-number:focus-visible {box-shadow:0 0 0 2px var(--color-primary);}
 
 /* has arrows */
 .range-slider-has-arrows {display:flex;}

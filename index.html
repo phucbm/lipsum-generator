@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://lipsum-generator.netlify.app"/>
     <meta property="og:title" content="Generate lorem ipsum dummy text in a drop of a hat."/>
     <meta property="og:description"
-          content="Generate lorem ipsum dummy text in 4 types of content: Words, Sentences, Paragraphs, and List (HTML). Available as a Chrome Extension and a Web App."/>
+          content="Generate lorem ipsum dummy text in 5 types of content: Words, Sentences, Paragraphs, List (HTML), and an exact number of Characters. Available as a Chrome Extension and a Web App."/>
     <meta property="og:image"
           content="https://raw.githubusercontent.com/phucbm/lipsum-generator/master/media/v3/1280-web-app.jpg"/>
 
@@ -47,12 +47,17 @@
                 <div class="btn-group-item">
                     <button class="btn" data-type="list">List (HTML)</button>
                 </div>
+                <div class="btn-group-item">
+                    <button class="btn" data-type="character">Character</button>
+                </div>
             </div>
 
             <div class="range-slider">
                 <label>
-                    <input type="range" min="1" max="100" value="0" data-quantity>
+                    <input type="range" min="1" max="100" value="0" data-quantity aria-label="Quantity">
                 </label>
+                <input type="number" class="range-slider-number" min="1" max="100" inputmode="numeric"
+                       data-quantity-number aria-label="Exact quantity" hidden>
             </div>
 
             <div class="output-wrapper">

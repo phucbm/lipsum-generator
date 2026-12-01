@@ -1,6 +1,6 @@
 # 001: Generate text with an exact character count
 
-Written: 2026-12-01. Status: Draft
+Written: 2026-12-01. Status: Done 2026-12-01
 
 ## Goal
 

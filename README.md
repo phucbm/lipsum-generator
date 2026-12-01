@@ -23,13 +23,15 @@
 ### 🖱️ Right-Click Context Menu
 Instantly insert lorem ipsum text into any editable field on any website:
 - **Right-click** inside any input, textarea, or contenteditable element
-- Choose from **Words** (1, 5, 10), **Sentences** (1, 3, 5), or **Paragraphs** (1, 3)
+- Choose from **Words** (1, 5, 10), **Sentences** (1, 3, 5), **Paragraphs** (1, 3), or **Characters** (20, 50, 100, 150, 280)
 - Text is inserted at cursor position or replaces selected text
 - Perfect for quick fills in forms, emails, Google Docs, and more
 
 ### 🎨 Popup Interface
 Full customization with preview:
-- Generate **Words**, **Sentences**, **Paragraphs**, or **HTML Lists**
+- Generate **Words**, **Sentences**, **Paragraphs**, **HTML Lists**, or an exact number of **Characters**
+- **Exact character count** (1–1000): whole words ending with a period, perfect for UI fields with a max length
+- Type an exact quantity or use the slider
 - Text transformation: Capitalize, UPPERCASE, lowercase
 - Custom quantity for each type
 - Slug generation from words
