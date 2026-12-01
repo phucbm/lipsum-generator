@@ -1,16 +1,24 @@
 # 002: Upgrade the web app and move it to lipsum.phucbm.com
 
-Written: 2026-12-01. Status: In progress
+Written: 2026-12-01. Status: Done 2026-12-01 (owner follow-ups below)
 Related: plan 001 (character type and the Vitest setup; this plan builds on both, so run 001 first)
 Run decisions (2026-12-01): run 001 + 002 end to end on a feature branch, commit after each step, no push. The Cloudflare deploy is approved. Stop and show the live site before the Netlify redirect, stopping Netlify builds and turning off GitHub Pages.
 
 ## Progress (2026-12-01)
 
-- Done: steps 1-6 and 10 (README). Commits `9e5b869` and the next ones on `feat/character-count-web-v5`.
-- Live: https://lipsum.phucbm.com (Worker `lipsum-generator`, version `067c80d8`). Lighthouse on the live site: performance 94, accessibility 100, best practices 82, SEO 100. Best practices is low only because of 2 deprecation warnings from Cloudflare's own bot-detection script (`/cdn-cgi/challenge-platform/…`, zone setting on phucbm.com), not this code.
-- Ready, not deployed: `deploy/netlify-redirect/_redirects`.
-- Waiting on the owner: the GA4 `G-…` ID (step 9), the go for the Netlify redirect, stopping Netlify builds, and turning off GitHub Pages (steps 7-8), the share image (perxel-blog-covers; `public/og.jpg` is the old v3 screenshot as a placeholder), and the Chrome Web Store website field.
-- Not done from the plan: the `is-web` CSS/JS branches in the popup are still there (harmless; the popup is extension-only now). No CSP header (can't be checked in a real browser without the owner's permission).
+- Live: https://lipsum.phucbm.com (Worker `lipsum-generator`). Lighthouse on the live site: performance 94, accessibility 100, best practices 82, SEO 100. Best practices is low only because of Cloudflare's own bot-detection script (`/cdn-cgi/challenge-platform/…`, a zone setting on phucbm.com).
+- Netlify: `lipsum-generator.netlify.app/*` → 301 → `lipsum.phucbm.com/*` (paths and queries kept). Builds stopped (`stop_builds: true`).
+- GitHub Pages: turned off (phucbm.github.io/lipsum-generator → 404).
+- GA4: `G-CJ88949HNC`, property "Lipsum Generator" `properties/566381388`, in `.env.production`. Loaded with `gtag.js` directly; the GTM container `GTM-NCGS2RD8` the owner made holds the same tag and is **not** used (loading both would count every visit twice). Checked on the live site: before consent, `page_view` with `gcs=G100` and no `_ga` cookie. After Accept, `_ga` cookies, `gcs=G101` (ads denied), and `preset_click` / `copy_text` carry params with no text. Realtime showed no rows yet right after setup (new property).
+- Owner follow-ups:
+  - GA4 stream → Enhanced measurement → turn off "Page changes based on browser history events". The app updates the URL on every setting change, and each update counts as an extra `page_view`.
+  - Check GA Realtime.
+  - Give the perxel-gsc-ga4 service account Viewer on the property if it isn't already (it can read the property now).
+  - Search Console: add `lipsum.phucbm.com` and submit `/sitemap.xml`.
+  - Share image through perxel-blog-covers (`public/og.jpg` is the old v3 screenshot).
+  - Chrome Web Store website field → `https://lipsum.phucbm.com`.
+  - Release extension v4.1.0 (`pnpm export`).
+- Not done from the plan: the `is-web` CSS/JS branches in the popup are still there (harmless). No CSP header.
 
 ## Goal
 
