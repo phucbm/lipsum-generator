@@ -4,6 +4,14 @@ Written: 2026-12-01. Status: In progress
 Related: plan 001 (character type and the Vitest setup; this plan builds on both, so run 001 first)
 Run decisions (2026-12-01): run 001 + 002 end to end on a feature branch, commit after each step, no push. The Cloudflare deploy is approved. Stop and show the live site before the Netlify redirect, stopping Netlify builds and turning off GitHub Pages.
 
+## Progress (2026-12-01)
+
+- Done: steps 1-6 and 10 (README). Commits `9e5b869` and the next ones on `feat/character-count-web-v5`.
+- Live: https://lipsum.phucbm.com (Worker `lipsum-generator`, version `067c80d8`). Lighthouse on the live site: performance 94, accessibility 100, best practices 82, SEO 100. Best practices is low only because of 2 deprecation warnings from Cloudflare's own bot-detection script (`/cdn-cgi/challenge-platform/…`, zone setting on phucbm.com), not this code.
+- Ready, not deployed: `deploy/netlify-redirect/_redirects`.
+- Waiting on the owner: the GA4 `G-…` ID (step 9), the go for the Netlify redirect, stopping Netlify builds, and turning off GitHub Pages (steps 7-8), the share image (perxel-blog-covers; `public/og.jpg` is the old v3 screenshot as a placeholder), and the Chrome Web Store website field.
+- Not done from the plan: the `is-web` CSS/JS branches in the popup are still there (harmless; the popup is extension-only now). No CSP header (can't be checked in a real browser without the owner's permission).
+
 ## Goal
 
 Turn the web version from "the extension popup centred on a page" into a web-first tool that:
