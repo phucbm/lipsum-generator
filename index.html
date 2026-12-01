@@ -3,128 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Generate lorem ipsum dummy text in a drop of a hat.">
-    <meta name="robots" content="index, follow"/>
-    <meta name="twitter:card" content="Generate lorem ipsum dummy text in a drop of a hat."/>
-    <meta name="twitter:site" content="Lipsum Generator"/>
-    <meta name="twitter:creator" content="@phucbm"/>
-    <meta property="og:url" content="https://lipsum-generator.netlify.app"/>
-    <meta property="og:title" content="Generate lorem ipsum dummy text in a drop of a hat."/>
+    <title>Lorem Ipsum Generator - Exact Words, Characters &amp; Paragraphs</title>
+    <meta name="description"
+          content="Free lorem ipsum generator. Get words, sentences, paragraphs, HTML lists, or an exact number of characters for UI fields. Copy as text, HTML, Markdown or JSON. Works offline.">
+    <link rel="canonical" href="https://lipsum.phucbm.com/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#193155">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lipsum Generator">
+    <meta property="og:url" content="https://lipsum.phucbm.com/">
+    <meta property="og:title" content="Lorem Ipsum Generator - Exact Words, Characters & Paragraphs">
     <meta property="og:description"
-          content="Generate lorem ipsum dummy text in 5 types of content: Words, Sentences, Paragraphs, List (HTML), and an exact number of Characters. Available as a Chrome Extension and a Web App."/>
-    <meta property="og:image"
-          content="https://raw.githubusercontent.com/phucbm/lipsum-generator/master/media/v3/1280-web-app.jpg"/>
+          content="Placeholder text in words, sentences, paragraphs, lists, or an exact character count. Free, offline, and a Chrome extension too.">
+    <meta property="og:image" content="https://lipsum.phucbm.com/og.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="800">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@phucbm">
 
-    <title>Lipsum Generator v4</title>
-    <link rel="icon" href="assets/img/128.png" type="image/x-icon">
+    <link rel="icon" href="/assets/img/32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
 
-    <!-- stylesheet -->
-    <link rel="stylesheet" href="assets/css/extension-variables.css">
-    <link rel="stylesheet" href="assets/css/easy-select.min.css">
-    <link rel="stylesheet" href="assets/css/extension-ui.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Lipsum Generator",
+      "url": "https://lipsum.phucbm.com/",
+      "description": "Generate lorem ipsum placeholder text: words, sentences, paragraphs, HTML lists, or an exact number of characters.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "author": {"@type": "Person", "name": "phucbm", "url": "https://github.com/phucbm"},
+      "sameAs": [
+        "https://chromewebstore.google.com/detail/lipsum-generator/fepopmflofkppphpkfjdbmimglkeifna",
+        "https://github.com/phucbm/lipsum-generator"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is lorem ipsum?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Lorem ipsum is placeholder text used in design and publishing. It shows how a layout looks with text in it, without the content pulling attention away from the design."}},
+        {"@type": "Question", "name": "Where does lorem ipsum come from?",
+         "acceptedAnswer": {"@type": "Answer", "text": "It comes from a scrambled passage of Cicero's De finibus bonorum et malorum, written in 45 BC. Printers and typesetters have used versions of it as dummy text for centuries."}},
+        {"@type": "Question", "name": "How do I get an exact number of characters?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Choose Characters, then type the number or pick a UI field preset. The text is exactly that long, spaces and punctuation included, made of whole words and ending with a period."}},
+        {"@type": "Question", "name": "Is it free? Does it work offline?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and open source. After the first visit the web app works offline, and you can install it as an app. The text is generated in your browser."}},
+        {"@type": "Question", "name": "Does it collect my data?",
+         "acceptedAnswer": {"@type": "Answer", "text": "The generated text never leaves your browser. The web app uses Google Analytics to count visits and feature use, and sets analytics cookies only if you accept them. See the privacy page for details."}}
+      ]
+    }
+    </script>
 </head>
 <body>
 
-<main id="lipsum" class="app-container">
+<a class="skip-link" href="#tool">Skip to the generator</a>
 
-    <div class="app-body loading">
-        <div class="app-header">
-            <h1>Lipsum Generator</h1>
-        </div>
+<header class="site-header">
+    <div class="container site-header-inner">
+        <a class="brand" href="/" aria-label="Lipsum Generator home">
+            <img src="/icons/icon-192.png" alt="" width="32" height="32">
+            <span>Lipsum Generator</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="#ui-presets">UI presets</a>
+            <a href="#how-to">How to use</a>
+            <a href="#faq">FAQ</a>
+            <button type="button" class="btn btn-ghost btn-small" data-install hidden>Install app</button>
+            <a class="btn btn-primary btn-small" data-extension-link="header"
+               href="https://chromewebstore.google.com/detail/lipsum-generator/fepopmflofkppphpkfjdbmimglkeifna"
+               target="_blank" rel="noopener">Add to Chrome</a>
+        </nav>
+    </div>
+</header>
 
-        <div class="app-body-inner">
-            <div class="btn-group is-indicator">
-                <div class="btn-group-item">
-                    <button class="btn" data-type="word">Word</button>
-                </div>
-                <div class="btn-group-item">
-                    <button class="btn" data-type="sentence">Sentence</button>
-                </div>
-                <div class="btn-group-item">
-                    <button class="btn" data-type="paragraph">Paragraph</button>
-                </div>
-                <div class="btn-group-item">
-                    <button class="btn" data-type="list">List (HTML)</button>
-                </div>
-                <div class="btn-group-item">
-                    <button class="btn" data-type="character">Character</button>
+<main>
+    <section class="hero container" aria-labelledby="title">
+        <h1 id="title">Lorem Ipsum Generator</h1>
+        <p class="lead">Words, sentences, paragraphs, lists, or an exact number of characters. Copy as text, HTML,
+            Markdown or JSON. Free, no sign-up, works offline.</p>
+    </section>
+
+    <section id="tool" class="tool container" aria-label="Generator">
+        <div class="panel controls">
+            <div class="field">
+                <span class="label" id="type-label">Type</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="type-label">
+                    <button type="button" role="radio" data-type="word">Words</button>
+                    <button type="button" role="radio" data-type="sentence">Sentences</button>
+                    <button type="button" role="radio" data-type="paragraph">Paragraphs</button>
+                    <button type="button" role="radio" data-type="list">List</button>
+                    <button type="button" role="radio" data-type="character">Characters</button>
                 </div>
             </div>
 
-            <div class="range-slider">
-                <label>
-                    <input type="range" min="1" max="100" value="0" data-quantity aria-label="Quantity">
-                </label>
-                <input type="number" class="range-slider-number" min="1" max="100" inputmode="numeric"
-                       data-quantity-number aria-label="Exact quantity" hidden>
-            </div>
-
-            <div class="output-wrapper">
-                <div data-output data-copy-text class="output-area"></div>
-                <span class="output-length" data-output-length>0</span>
-            </div>
-
-            <div>
-                <div class="checkbox">
-                    <input type="checkbox" id="prefix" data-checkbox="prefix">
-                    <label for="prefix">Begin with "Lorem ipsum dolor sit amet"</label>
+            <div class="field">
+                <label class="label" for="quantity">How many <span data-unit>words</span></label>
+                <div class="quantity">
+                    <input type="range" id="quantity-range" data-range aria-label="Quantity slider">
+                    <input type="number" id="quantity" data-number inputmode="numeric">
                 </div>
-                <div class="checkbox for-extension">
-                    <input type="checkbox" id="auto-copy" data-checkbox="auto-copy">
-                    <label for="auto-copy">Auto copy when open extension</label>
-                </div>
+                <div class="range-scale" aria-hidden="true"><span data-range-min>1</span><span data-range-max>99</span></div>
             </div>
 
-            <div class="dropdown">
-                <label>
-                    <select data-easy-select='{"align":"top"}' data-text-transform>
-                        <option value="capitalizeFirstWordInSentence" selected>
-                            Capitalize the first word in a sentence.
-                        </option>
-                        <option value="capitalize">Capitalize</option>
-                        <option value="uppercase">UPPERCASE</option>
-                        <option value="lowercase">lowercase</option>
-                    </select>
+            <div class="field">
+                <span class="label" id="presets-label">UI field presets <small>(characters)</small></span>
+                <div class="chips" data-presets role="group" aria-labelledby="presets-label"></div>
+            </div>
+
+            <div class="field field-inline">
+                <label class="switch">
+                    <input type="checkbox" data-prefix>
+                    <span>Start with “Lorem ipsum dolor sit amet”</span>
                 </label>
             </div>
 
-            <div class="btn-group">
-                <div class="btn-group-item">
-                    <button class="btn btn-block btn-copy" data-copy-text>Copy Text</button>
-                </div>
-                <div class="btn-group-item">
-                    <button class="btn btn-block btn-copy disabled" data-copy-slug>Copy Slug</button>
-                </div>
+            <div class="field">
+                <label class="label" for="text-case">Text case</label>
+                <select id="text-case" class="select" data-case>
+                    <option value="first">Sentence case</option>
+                    <option value="capitalize">Capitalize Each Word</option>
+                    <option value="upper">UPPERCASE</option>
+                    <option value="lower">lowercase</option>
+                </select>
             </div>
-
         </div>
 
-    </div>
-    <div class="app-footer">
-        © 2026 <a href="https://github.com/phucbm" target="_blank">@phucbm</a> - <a
-            href="https://chrome.google.com/webstore/detail/lipsum-generator/fepopmflofkppphpkfjdbmimglkeifna"
-            title="Rate this on Chrome store" target="_blank">Lipsum Generator v4</a> - <a
-            href="https://github.com/phucbm/lipsum-generator" target="_blank">GitHub</a>
-    </div>
+        <div class="panel result">
+            <div class="result-bar">
+                <div class="segmented segmented-small" role="radiogroup" aria-label="Copy format">
+                    <button type="button" role="radio" data-format="text">Text</button>
+                    <button type="button" role="radio" data-format="html">HTML</button>
+                    <button type="button" role="radio" data-format="md">Markdown</button>
+                    <button type="button" role="radio" data-format="json">JSON</button>
+                </div>
+                <p class="counts" aria-live="polite"><strong data-count-chars>0</strong> characters ·
+                    <strong data-count-words>0</strong> words</p>
+            </div>
 
-    <div class="product-hunt-badge">
-        <a href="https://www.producthunt.com/posts/lipsum-generator?utm_source=badge-review&utm_medium=badge&utm_souce=badge-lipsum-generator#discussion-body"
-           target="_blank"><img
-                src="https://api.producthunt.com/widgets/embed-image/v1/review.svg?post_id=325264&theme=light"
-                alt="Lipsum Generator - Generate lorem ipsum dummy text in a drop of a hat. | Product Hunt"
-                style="width: 250px; height: 45px;" width="250" height="45"/></a>
-    </div>
+            <div class="output" data-output tabindex="0" role="button"
+                 aria-label="Generated text. Press Enter to copy." title="Click to copy"></div>
 
+            <div class="actions">
+                <button type="button" class="btn btn-primary" data-copy>Copy</button>
+                <button type="button" class="btn" data-regenerate>Regenerate</button>
+                <button type="button" class="btn" data-copy-slug>Copy slug</button>
+                <button type="button" class="btn btn-ghost" data-copy-link>Copy link to these settings</button>
+            </div>
+            <div class="toast" data-toast role="status" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section id="ui-presets" class="content container">
+        <h2>Placeholder text that fits your UI</h2>
+        <p>Most text fields in a design have a limit: a button label, a card title, a meta description, a push
+            notification. Pick <strong>Characters</strong>, type the limit, and you get text that is exactly that long,
+            spaces and punctuation included, the same way <code>maxlength</code>, Figma and most CMS fields count. The
+            text is made of whole words and ends with a period, so it reads like real copy in a mockup.</p>
+        <div class="table-wrap">
+            <table>
+                <caption>Common UI text lengths (one click in the presets above)</caption>
+                <thead>
+                <tr><th scope="col">Field</th><th scope="col">Characters</th><th scope="col">Why this length</th></tr>
+                </thead>
+                <tbody>
+                <tr><td>Nav item</td><td>15</td><td>Short labels keep a menu on one line</td></tr>
+                <tr><td>Button</td><td>20</td><td>Fits most buttons without wrapping</td></tr>
+                <tr><td>Card title</td><td>40</td><td>Two lines in a narrow card</td></tr>
+                <tr><td>Headline</td><td>60</td><td>About what a page title shows in search results</td></tr>
+                <tr><td>Push notification</td><td>110</td><td>Roughly what a lock screen shows before cutting off</td></tr>
+                <tr><td>Card body</td><td>150</td><td>Three or four lines of supporting text</td></tr>
+                <tr><td>Meta description</td><td>155</td><td>About what a search result shows</td></tr>
+                <tr><td>Tweet / X post</td><td>280</td><td>The post limit for standard accounts</td></tr>
+                <tr><td>Product description</td><td>500</td><td>A short paragraph on a product page</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="how-to" class="content container">
+        <h2>How to use it</h2>
+        <ol class="steps">
+            <li><strong>Pick a type.</strong> Words, sentences, paragraphs, an HTML list, or an exact number of
+                characters.</li>
+            <li><strong>Set the amount.</strong> Drag the slider, type a number, or click a UI field preset.</li>
+            <li><strong>Copy.</strong> Click the text or the Copy button. Choose Text, HTML, Markdown or JSON first if
+                you are pasting into code. “Copy link” saves these exact settings in a link you can bookmark or share.
+            </li>
+        </ol>
+    </section>
+
+    <section id="extension" class="content container extension">
+        <div>
+            <h2>Lorem ipsum in any text field, with a right-click</h2>
+            <p>The free Chrome extension adds Lipsum Generator to the right-click menu. Right-click inside any input,
+                textarea or editor (forms, emails, Google Docs, your CMS) and insert words, sentences, paragraphs or
+                an exact number of characters right where your cursor is. The extension needs no access to the pages
+                you visit until you use it.</p>
+            <p><a class="btn btn-primary" data-extension-link="section"
+                  href="https://chromewebstore.google.com/detail/lipsum-generator/fepopmflofkppphpkfjdbmimglkeifna"
+                  target="_blank" rel="noopener">Add to Chrome, it's free</a></p>
+        </div>
+        <video class="demo" src="/media/context-menu.mp4" poster="/media/context-menu-poster.webp" width="960"
+               height="602" autoplay muted loop playsinline preload="none"
+               aria-label="Right-click a text field, choose Lipsum Generator, and lorem ipsum text is inserted"></video>
+    </section>
+
+    <section id="faq" class="content container">
+        <h2>Questions</h2>
+        <details>
+            <summary>What is lorem ipsum?</summary>
+            <p>Lorem ipsum is placeholder text used in design and publishing. It shows how a layout looks with text in
+                it, without the content pulling attention away from the design.</p>
+        </details>
+        <details>
+            <summary>Where does lorem ipsum come from?</summary>
+            <p>It comes from a scrambled passage of Cicero's <em>De finibus bonorum et malorum</em>, written in 45 BC.
+                Printers and typesetters have used versions of it as dummy text for centuries.</p>
+        </details>
+        <details>
+            <summary>How do I get an exact number of characters?</summary>
+            <p>Choose Characters, then type the number or pick a UI field preset. The text is exactly that long, spaces
+                and punctuation included, made of whole words and ending with a period.</p>
+        </details>
+        <details>
+            <summary>Is it free? Does it work offline?</summary>
+            <p>Yes, it is free and <a href="https://github.com/phucbm/lipsum-generator" target="_blank" rel="noopener">open
+                source</a>. After the first visit the web app works offline, and you can install it as an app. The text
+                is generated in your browser.</p>
+        </details>
+        <details>
+            <summary>Does it collect my data?</summary>
+            <p>The generated text never leaves your browser. The web app uses Google Analytics to count visits and
+                feature use, and sets analytics cookies only if you accept them. See the <a href="/privacy">privacy
+                page</a> for details.</p>
+        </details>
+    </section>
 </main>
 
+<footer class="site-footer">
+    <div class="container site-footer-inner">
+        <p>© 2026 <a href="https://github.com/phucbm" target="_blank" rel="noopener">phucbm</a>. Open source under the MIT
+            License.</p>
+        <nav aria-label="Footer">
+            <a href="https://chromewebstore.google.com/detail/lipsum-generator/fepopmflofkppphpkfjdbmimglkeifna"
+               data-extension-link="footer" target="_blank" rel="noopener">Chrome extension</a>
+            <a href="https://github.com/phucbm/lipsum-generator" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.producthunt.com/posts/lipsum-generator" target="_blank" rel="noopener">Product Hunt</a>
+            <a href="/privacy">Privacy</a>
+            <a href="#" data-cookie-settings hidden>Cookie settings</a>
+        </nav>
+    </div>
+</footer>
 
-<!-- script -->
-<script src="assets/js/helper.js"></script>
-<script src="assets/js/easy-select.min.js"></script>
-<script src="assets/js/extension-ui.js"></script>
-<script src="assets/js/lipsum.js"></script>
-<script src="assets/js/main.js"></script>
+<div class="consent" data-consent-banner role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+    <p>We use Google Analytics cookies to see how the generator is used. The text you generate is never sent.
+        <a href="/privacy">Privacy</a></p>
+    <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Decline</button>
+        <button type="button" class="btn btn-primary" data-consent-accept>Accept</button>
+    </div>
+</div>
 
+<script type="module" src="/src/web/main.js"></script>
 </body>
 </html>

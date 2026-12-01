@@ -1,6 +1,6 @@
 # 002: Upgrade the web app and move it to lipsum.phucbm.com
 
-Written: 2026-12-01. Status: Draft
+Written: 2026-12-01. Status: In progress
 Related: plan 001 (character type and the Vitest setup; this plan builds on both, so run 001 first)
 Run decisions (2026-12-01): run 001 + 002 end to end on a feature branch, commit after each step, no push. The Cloudflare deploy is approved. Stop and show the live site before the Netlify redirect, stopping Netlify builds and turning off GitHub Pages.
 

@@ -10,7 +10,7 @@ const root = resolve(import.meta.dirname, '..');
  */
 async function loadPopup(storage = null){
     // inline each <script src> so scripts share globals like real <script> tags (only local files)
-    const html = readFileSync(resolve(root, 'index.html'), 'utf8')
+    const html = readFileSync(resolve(root, 'popup.html'), 'utf8')
         .replace(/<script src="([^"]+)"><\/script>/g, (_, src) =>
             `<script>${readFileSync(resolve(root, src), 'utf8').replace(/<\/script>/g, '<\\/script>')}</script>`);
     const dom = new JSDOM(html, {
@@ -25,7 +25,7 @@ async function loadPopup(storage = null){
 
 const output = window => window.document.querySelector('[data-output]').textContent;
 
-describe('popup / web page', () => {
+describe('extension popup', () => {
     it('has a Character tab that outputs exactly the chosen number of characters', async() => {
         const window = await loadPopup();
         const {document} = window;

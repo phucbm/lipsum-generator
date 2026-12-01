@@ -8,24 +8,25 @@ import archiver from 'archiver';
 const { version } = JSON.parse(readFileSync(resolve(process.cwd(), 'manifest.json'), 'utf8'));
 const files = [
   'assets',
-  'index.html',
+  'popup.html',
   'manifest.json',
   'background.js',
   'content.js'
 ];
 
 async function exportExtension() {
-  const distDir = resolve(process.cwd(), 'dist');
+  // staging folder for the zip; not dist/, which is the web app build
+  const distDir = resolve(process.cwd(), 'extension', '.staging');
   const extensionDir = resolve(process.cwd(), 'extension');
   const zipPath = join(extensionDir, `lipsum-extension-${version}.zip`);
 
   try {
-    // Clean up old dist
+    // Clean up old staging
     await rm(distDir, { recursive: true, force: true });
     await mkdir(distDir, { recursive: true });
 
-    // Copy files to dist
-    console.log('📦 Copying files to dist...');
+    // Copy files to staging
+    console.log('📦 Copying extension files...');
     for (const file of files) {
       const src = resolve(process.cwd(), file);
       const dest = resolve(distDir, file);
@@ -59,9 +60,9 @@ async function exportExtension() {
     console.log(`✅ Extension exported to: ${zipPath}`);
     console.log(`   Size: ${(archive.pointer() / 1024).toFixed(2)} KB`);
 
-    // Clean up dist
+    // Clean up staging
     await rm(distDir, { recursive: true, force: true });
-    console.log('🧹 Cleaned up dist folder');
+    console.log('🧹 Cleaned up staging folder');
 
   } catch (error) {
     console.error('❌ Export failed:', error);
