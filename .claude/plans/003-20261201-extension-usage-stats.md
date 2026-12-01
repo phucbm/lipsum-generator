@@ -2,6 +2,7 @@
 
 Written: 2026-12-01. Status: Draft
 Related: plan 001 (character type), plan 002 (GA4 property, `/privacy` page on lipsum.phucbm.com). Run after both.
+Release decision (2026-12-01): 4.1.0 (plans 001/002, no privacy changes) ships first. This plan ships separately as **4.2.0** on its own branch, started once the owner has made the GA "Chrome extension" stream and API secret. GA property: "Lipsum Generator" `properties/566381388`; the web stream is `G-CJ88949HNC`.
 
 ## Goal
 
