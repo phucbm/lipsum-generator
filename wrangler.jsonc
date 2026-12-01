@@ -1,0 +1,18 @@
+// Web app on Cloudflare Workers static assets: https://lipsum.phucbm.com
+// Deploy: pnpm run deploy:web (builds, then uploads dist/)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lipsum-generator",
+  "account_id": "8ea3c7b85496699b18a90c5f1d4366be",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "lipsum.phucbm.com", "custom_domain": true }
+  ]
+}

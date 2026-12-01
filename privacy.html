@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy - Lipsum Generator</title>
+    <meta name="description" content="What the Lipsum Generator web app and Chrome extension collect, and how to turn it off.">
+    <link rel="canonical" href="https://lipsum.phucbm.com/privacy">
+    <meta name="theme-color" content="#193155">
+    <link rel="icon" href="/assets/img/32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<header class="site-header">
+    <div class="container site-header-inner">
+        <a class="brand" href="/" aria-label="Lipsum Generator home">
+            <img src="/icons/icon-192.png" alt="" width="32" height="32">
+            <span>Lipsum Generator</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a class="btn btn-primary btn-small" href="/">Open the generator</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container prose">
+    <h1>Privacy</h1>
+    <p class="muted">Last updated: 1 December 2026</p>
+
+    <p>Lipsum Generator is a free, open-source tool made by <a href="https://github.com/phucbm" target="_blank"
+        rel="noopener">phucbm</a>. The placeholder text is generated on your device. It is never sent anywhere.</p>
+
+    <h2 id="web">Web app (lipsum.phucbm.com)</h2>
+    <p>The web app uses <strong>Google Analytics 4</strong> to count visits and see which features are used, so we
+        know what to improve.</p>
+    <ul>
+        <li><strong>Before you choose:</strong> Google Analytics runs in a cookieless mode (Google Consent Mode). No
+            analytics cookies are set and no identifier is stored on your device.</li>
+        <li><strong>If you accept:</strong> Google Analytics sets the <code>_ga</code> cookies to tell visits apart.
+            Data is kept for 14 months.</li>
+        <li><strong>What we measure:</strong> page views and actions like “copy”, with the type, amount and format you
+            picked (for example “characters, 120, HTML”) and which preset or link you clicked. Google also records
+            standard data such as your approximate location (country/city), browser and device type.</li>
+        <li><strong>Never sent:</strong> the text you generate or anything you type.</li>
+        <li><strong>Change your choice:</strong> use “Cookie settings” at the bottom of the generator page. Declining
+            removes the analytics cookies.</li>
+    </ul>
+    <p>The site is served by Cloudflare, which may set a <code>cf_clearance</code> cookie to protect the site from
+        bots. It is needed for security and is not used for analytics.</p>
+    <p>Your settings (type, amount, options) are saved in your browser's local storage so they are there next time.
+        They are not sent anywhere.</p>
+    <p>Google processes the analytics data under its own terms; see <a href="https://policies.google.com/privacy"
+        target="_blank" rel="noopener">Google's privacy policy</a>. We don't use advertising features, and we don't sell
+        or share the data.</p>
+
+    <h2 id="extension">Chrome extension</h2>
+    <p>The extension does not collect or send any data. Your popup settings are stored only in your browser. The
+        right-click menu works only on the page and field you right-click, using Chrome's <code>activeTab</code>
+        permission, and inserts text there. It does not read the page.</p>
+
+    <h2 id="contact">Questions</h2>
+    <p>Open an issue on <a href="https://github.com/phucbm/lipsum-generator/issues" target="_blank" rel="noopener">GitHub</a>.
+        If this policy changes, the date at the top changes too.</p>
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer-inner">
+        <p>© 2026 <a href="https://github.com/phucbm" target="_blank" rel="noopener">phucbm</a>.</p>
+        <nav aria-label="Footer">
+            <a href="/">Generator</a>
+            <a href="https://github.com/phucbm/lipsum-generator" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+    </div>
+</footer>
+<script type="module" src="/src/web/privacy.js"></script>
+</body>
+</html>

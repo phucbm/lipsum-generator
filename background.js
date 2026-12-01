@@ -56,6 +56,22 @@ function createContextMenus() {
       });
     });
 
+    chrome.contextMenus.create({
+      id: "separator-3",
+      parentId: "lipsum-parent",
+      type: "separator",
+      contexts: ["editable"]
+    });
+
+    [20, 50, 100, 150, 280].forEach(count => {
+      chrome.contextMenus.create({
+        id: `characters-${count}`,
+        parentId: "lipsum-parent",
+        title: `${count} Characters`,
+        contexts: ["editable"]
+      });
+    });
+
     console.log('All context menus created successfully');
   });
 }

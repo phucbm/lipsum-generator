@@ -5,3 +5,6 @@
 /.idea/php.xml
 /.idea/vcs.xml
 /.claude/settings.local.json
+/extension/
+/dist/
+/.wrangler/

@@ -7,16 +7,18 @@ document.addEventListener('DOMContentLoaded', function(){
                 'sentence': {min: 1, max: 15},
                 'paragraph': {min: 1, max: 10},
                 'list': {min: 1, max: 10},
+                'character': {min: 1, max: 1000},
             };
 
             // options (to save to storage)
+            const defaultRangeQuantity = {
+                'word': 5, 'sentence': 3, 'paragraph': 2, 'list': 3, 'character': 100,
+            };
             this.options = {
                 ...{
                     dev: false,
                     type: 'word',
-                    rangeQuantity: {
-                        'word': 5, 'sentence': 3, 'paragraph': 2, 'list': 3,
-                    },
+                    rangeQuantity: defaultRangeQuantity,
                     hasPrefix: false,
                     isAutoCopy: false,
                     textTransform: 'capitalizeFirstWordInSentence',
@@ -28,9 +30,13 @@ document.addEventListener('DOMContentLoaded', function(){
                     }
                 }, ...config
             };
+            // settings saved by older versions have no entry for newer types
+            this.options.rangeQuantity = {...defaultRangeQuantity, ...(config && config.rangeQuantity)};
+            if(!this.rangeConfig[this.options.type]) this.options.type = 'word';
 
             this.value = '';
             this.range = document.querySelector('input[data-quantity]');
+            this.numberInput = document.querySelector('input[data-quantity-number]');
             this.buttonCopySlug = document.querySelector('[data-copy-slug]');
             this.buttonCopyText = document.querySelector('[data-copy-text]');
             this.outputLength = document.querySelector('[data-output-length]');
@@ -42,6 +48,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 quantity: rangeSlider(this.range, {
                     hasArrows: true, onChange: data => {
                         this.options.rangeQuantity[this.options.type] = data.val;
+                        this.numberInput.value = data.val;
 
                         this.triggerOptionsUpdateEvent();
                         this.updateRangeSlider(data.val);
@@ -90,7 +97,9 @@ document.addEventListener('DOMContentLoaded', function(){
             // button > copy text
             this.buttonCopyText.addEventListener('click', () => {
                 copyValueToClipboard(this.output.innerHTML);
-                const text = `Copied ${app.control.quantity.val()} ${app.control.type.getType() === 'list' ? 'list item' : app.control.type.getType()}${app.control.quantity.val() > 1 ? 's' : ''} 🧡`;
+                const quantity = this.control.quantity.val();
+                const type = this.control.type.getType();
+                const text = `Copied ${quantity} ${type === 'list' ? 'list item' : type}${quantity > 1 ? 's' : ''} 🧡`;
                 this.showToast(text);
             });
 
@@ -100,6 +109,29 @@ document.addEventListener('DOMContentLoaded', function(){
                 this.showToast('Slug copied 🧡');
             });
 
+
+            // number input: type an exact quantity
+            const range = this.range.closest('.range-slider');
+            range.appendChild(this.numberInput);
+            this.numberInput.hidden = false;
+            const applyNumber = () => {
+                const config = this.rangeConfig[this.options.type];
+                const value = parseInt(this.numberInput.value);
+                if(isNaN(value)) return;
+                const clamped = Math.min(config.max, Math.max(config.min, value));
+                if(clamped !== this.control.quantity.val()){
+                    this.control.quantity.set(clamped);
+                }
+            };
+            this.numberInput.addEventListener('input', () => {
+                const value = parseInt(this.numberInput.value);
+                const config = this.rangeConfig[this.options.type];
+                if(!isNaN(value) && value >= config.min && value <= config.max) applyNumber();
+            });
+            this.numberInput.addEventListener('change', () => {
+                applyNumber();
+                this.numberInput.value = this.control.quantity.val();
+            });
 
             // update range slider
             this.updateRangeSlider();
@@ -125,11 +157,14 @@ document.addEventListener('DOMContentLoaded', function(){
             if(this.rangeConfig[this.options.type]){
                 this.range.setAttribute('min', this.rangeConfig[this.options.type].min);
                 this.range.setAttribute('max', this.rangeConfig[this.options.type].max);
+                this.numberInput.setAttribute('min', this.rangeConfig[this.options.type].min);
+                this.numberInput.setAttribute('max', this.rangeConfig[this.options.type].max);
                 this.control.quantity.updateLabels();
             }
 
             // update quantity
             this.control.quantity.set(number, false);
+            this.numberInput.value = number;
         }
 
         generate(){

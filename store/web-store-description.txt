@@ -1,0 +1,47 @@
+Generate lorem ipsum placeholder text instantly - now with an exact character count!
+
+Lipsum Generator makes placeholder text fast. Use the popup to customize it, or right-click in any text field to insert it right where your cursor is.
+
+🆕 NEW in 4.1: Exact Character Count
+- Get text that is exactly N characters long (1-1000), spaces and punctuation included
+- Whole words, ending with a period - reads like real copy in your mockups
+- Perfect for UI fields with a max length: buttons, titles, meta descriptions, push notifications, tweets
+- Type the exact number or use the slider
+- Right-click presets: 20, 50, 100, 150 and 280 characters
+
+✨ Two Ways to Generate Text
+
+🖱️ Right-Click Context Menu
+- Instantly insert text into any editable field
+- Works in inputs, textareas, and rich text editors
+- Replaces selected text or inserts at the cursor
+- Words (1, 5, 10), Sentences (1, 3, 5), Paragraphs (1, 3), Characters (20, 50, 100, 150, 280)
+
+🎨 Popup Interface
+- Fine-tune your text with a live preview and character count
+- Copy with one click
+
+📝 5 Types of Content
+- Words - single words or word combinations
+- Sentences - complete sentences with proper punctuation
+- Paragraphs - full paragraphs for larger content blocks
+- List (HTML) - formatted HTML lists ready to paste
+- Characters - an exact number of characters
+
+⚡ Extra Features
+- Text Transform - Capitalize, UPPERCASE, or lowercase
+- Custom Quantity - choose exactly how much text you need
+- Slug Generation - convert words to URL-friendly slugs
+- Auto-Copy - automatically copies when you open the popup
+- Prefix Option - start with the classic "Lorem ipsum dolor sit amet"
+
+🌐 Also on the Web
+Use it in any browser at https://lipsum.phucbm.com - with UI field presets, copy as HTML, Markdown or JSON, and shareable settings links.
+
+🔒 Privacy First
+✅ Works completely offline
+✅ No data collection
+✅ No tracking
+✅ Only touches the page when you use the right-click menu
+
+Perfect for designers, developers, writers, and anyone who needs placeholder text fast!
