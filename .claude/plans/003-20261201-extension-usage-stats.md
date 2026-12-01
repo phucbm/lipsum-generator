@@ -70,6 +70,7 @@ GA4 **Measurement Protocol** events (Manifest V3 forbids remote code, so no `gta
 | `manifest.json` | Background `type: module` if used. `host_permissions` only if testing needs it. Version bump. |
 | web `/privacy` (plan 002) | Add an Extension section: what's sent, the random ID, no text/URLs, how to turn it off, GA4 as processor, retention (set GA4 data retention to 14 months). |
 | `README.md` | Privacy section rewritten to match. |
+| `store/web-store-description.txt` | Change the "🔒 Privacy First" block (it currently says no data collection and no tracking) to describe the anonymous stats and the off switch. Paste it into the listing with the 4.2.0 upload. |
 | `tests/stats.test.js` | Payload builder: no text/URL fields ever, `character` quantity rounded, nothing sent when off, client id cleared on opt-out. |
 
 ## Owner steps
