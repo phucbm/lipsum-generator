@@ -107,12 +107,13 @@ pnpm dev          # web app at http://localhost:3000 (the popup is at /popup.htm
 pnpm test         # Vitest unit tests
 pnpm build        # web app → dist/
 pnpm export       # extension zip → extension/lipsum-extension-<version>.zip
-pnpm run deploy:web   # build + deploy the web app to Cloudflare (lipsum.phucbm.com)
+pnpm run deploy:web   # build + deploy the web app by hand (not needed: see below)
 ```
 
 - `assets/js/lipsum.js` is the generator shared by the extension and the web app.
 - Extension: `popup.html`, `assets/`, `background.js`, `content.js`, `manifest.json` (packed by `scripts/export.js`, not by Vite).
 - Web app: `index.html`, `privacy.html`, `src/web/`, `public/`. GA4 is added only when `VITE_GA_ID` is set at build time.
+- Deploys: every push to `master` is built and deployed by Cloudflare Workers Builds (`pnpm test && pnpm build`, then `npx wrangler deploy`). A failing test stops the deploy.
 
 ## License
 
